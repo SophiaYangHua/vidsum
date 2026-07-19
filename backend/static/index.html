@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidSum · 视频字幕智能总结与分析</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▶</span>
+      <div>
+        <h1>VidSum</h1>
+        <p>视频字幕智能总结与分析</p>
+      </div>
+    </div>
+    <span id="modeBadge" class="badge">连接中…</span>
+  </header>
+
+  <main class="layout">
+    <!-- 左侧：输入 + 进度 + 卡片 -->
+    <section class="main-col">
+      <div class="card input-card">
+        <label for="urlInput">视频链接</label>
+        <div class="input-row">
+          <input id="urlInput" type="text" autocomplete="off"
+                 placeholder="粘贴 B站 / 抖音 视频链接，或 B站 BV 号" />
+          <button id="analyzeBtn" class="primary">开始分析</button>
+        </div>
+        <p class="hint">支持：B站视频页 / BV号 / b23.tv 短链；抖音分享链接。无字幕视频将自动语音转写。</p>
+      </div>
+
+      <div id="progress" class="card progress hidden">
+        <div class="progress-head">
+          <span id="progressStage">准备中…</span>
+          <span id="progressPct"></span>
+        </div>
+        <div class="bar"><div id="barFill" class="bar-fill"></div></div>
+        <ul id="log" class="log"></ul>
+      </div>
+
+      <div id="result" class="card result">
+        <div class="placeholder">
+          <div class="big">📄</div>
+          <p>输入视频链接后，这里会生成结构化的「知识卡片」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：我的卡片 -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>我的卡片</h2>
+        <button id="refreshBtn" class="ghost" title="刷新">⟳</button>
+      </div>
+      <ul id="cardList" class="card-list">
+        <li class="empty">暂无保存的卡片</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

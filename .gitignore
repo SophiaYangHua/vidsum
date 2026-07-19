@@ -1,0 +1,19 @@
+# 运行产物
+vidsum.db
+_test.db
+tmp/
+
+# 密钥与环境
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
